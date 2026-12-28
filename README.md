@@ -1,50 +1,50 @@
 # SplitMate
-SplitMate simplifies expense sharing across trips and friends.  Create trips, add expenses, track who owes whom, and view category-wise summaries — all in one intuitive dashboard.  With real-time balances and clear charts, SplitMate keeps everyone fair and stress-free so you can focus on making memories.
 
+An app for splitting expenses on trips. You create a trip, add your friends, log who paid
+for what, and it works out who owes whom.
 
+Live: https://split-mate-zeta.vercel.app/
 
-# Features
-## ✅ **User Authentication**
- Register/Login with JWT-based auth, auto-redirect to login if token is missing or expired
+## What you can do
 
-## 🧳 **Trips Management**
-Create trips using usernames of registered users
+- Register and log in (JWT)
+- Send and accept friend requests
+- Create a trip with registered users
+- Add, edit and delete expenses, with a category and the people it is split between
+- See a split matrix for each trip: who owes whom, and how much
+- See charts: your spending by category, your share in your last five trips, and each
+  member's share within a trip
+- See your balance with each friend
 
-## 💸 **Expenses Tracking**
-Add, edit & delete expenses for each trip with category and split amounts automatically calculated
+## How the balances work
 
-## 📊 **Charts & Insights**
-- User Pie Chart by Category — Total expenses by category for the logged-in user
--  Bar Chart for Last 5 Trips — Total expense share of the logged-in user across their most recent 5 trips
+Each trip stores a balance matrix with one row and one column per member. When an expense is
+added, the matrix is updated for the people involved. When an expense is edited or deleted,
+the matrix is rebuilt from the remaining expenses. The pages that show balances just read
+the matrix.
 
-## 📋 **Per-Trip Details**
--  Members Bar Chart — Total expense share per member of the trip
--  Category-wise Pie Chart — Breakup of all trip expenses by category
+## Built with
 
-- Pie chart of the logged-in user’s expenses by category
--  A clear list showing who owes the logged-in user and whom they owe
+- Frontend: React with Vite, Recharts for the charts
+- Backend: Node.js, Express, MongoDB with Mongoose
+- Hosting: backend on Render, frontend on Vercel
 
-- Split Matrix — Show who owes whom and how much for easy settlement
+## Running it
 
+Backend:
 
-## 🤝 **Friends & Balances**
--  Send & accept friend requests
+```bash
+cd server
+npm install
+npm run dev
+```
 
--  View incoming & outgoing friend requests separately
+It needs a `.env` file with `MONGO_URI`, `JWT_SECRET` and `PORT`.
 
--  Friend list with instant balance preview (who owes you or whom you owe)
+Frontend:
 
-
-## 📱 **Fully Responsive UI**
-Styled with CSS media queries for mobile, tablet, and desktop compatibility
-
-## ⚠️ **Error Handling**
--  Custom 404 page for missing routes
--  Protected routes with redirect to login if auth token is invalid or expired
-
-## 🚀 **Tech Stack**
--  Frontend: React.js+Vite, Recharts for data visualizations
--  Backend: Node.js, Express.js, MongoDB (hosted on MongoDB Atlas)
--  Deployment: Backend on Render & Frontend on Vercel
-
-
+```bash
+cd frontend
+npm install
+npm run dev
+```
